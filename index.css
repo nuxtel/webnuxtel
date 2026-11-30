@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#050A19;
+  --surface:#0A122B;
+  --surface-2:#0D1736;
+  --ink:#EAFBFF;
+  --muted:#9FB3C8;
+  --blue:#00D4FF;
+  --green:#00FF88;
+  --line:rgba(0,212,255,.22);
+  --card:rgba(13,23,54,.72);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#050A19; --surface:#0A122B; --ink:#EAFBFF; --muted:#9FB3C8; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rajdhani',system-ui,sans-serif;overflow-x:clip}
+.font-display{font-family:'Orbitron',system-ui,sans-serif}
+.text-gradient{background:linear-gradient(92deg,#00D4FF 0%,#65F5B8 48%,#00FF88 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--card);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
+.neon-card{position:relative;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+.neon-card:hover{transform:translateY(-5px);border-color:rgba(0,255,136,.65);box-shadow:0 18px 55px rgba(0,212,255,.18),0 0 0 1px rgba(0,255,136,.18),0 0 34px rgba(0,255,136,.16)}
+.neon-card.blue:hover{border-color:rgba(0,212,255,.7);box-shadow:0 18px 55px rgba(0,212,255,.22),0 0 34px rgba(0,212,255,.18)}
+@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 14px rgba(0,212,255,.65)) drop-shadow(0 0 30px rgba(0,255,136,.18))}50%{filter:drop-shadow(0 0 24px rgba(0,255,136,.75)) drop-shadow(0 0 44px rgba(0,212,255,.28))}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dashMove{to{stroke-dashoffset:-120}}
+@keyframes scan{0%{top:8%}100%{top:88%}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pulse-glow{animation:pulseGlow 3.2s ease-in-out infinite}
+.logo-glow-subtle{filter:drop-shadow(0 0 8px rgba(0,212,255,.28)) drop-shadow(0 0 14px rgba(0,255,136,.14))}
+.float-y{animation:floatY 4.5s ease-in-out infinite}
+.circuit{stroke-dasharray:8 8;animation:dashMove 4s linear infinite}
+.scan-line{animation:scan 2.8s ease-in-out infinite alternate}
+.ticker-track{animation:ticker 26s linear infinite}
+.hexagon{clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
+.qr-grid{background-image:linear-gradient(#050A19 2px,transparent 2px),linear-gradient(90deg,#050A19 2px,transparent 2px);background-size:12px 12px}
+::selection{background:#00FF88;color:#050A19}
