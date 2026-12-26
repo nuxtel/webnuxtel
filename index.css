@@ -1,42 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  --bg:#050A19;
-  --surface:#0A122B;
-  --surface-2:#0D1736;
-  --ink:#EAFBFF;
-  --muted:#9FB3C8;
-  --blue:#00D4FF;
-  --green:#00FF88;
-  --line:rgba(0,212,255,.22);
-  --card:rgba(13,23,54,.72);
+:root {
+  --bg: #050f1c;
+  --bg-2: #081a2e;
+  --surface: #0b2138;
+  --surface-2: #0e2a47;
+  --line: rgba(125, 196, 238, 0.18);
+  --ink: #eef7ff;
+  --muted: #a8c3d9;
+  --blue: #1f7bff;
+  --cyan: #1fc8e8;
+  --green: #25d98d;
+  --navy-text: #0a2c52;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#050A19; --surface:#0A122B; --ink:#EAFBFF; --muted:#9FB3C8; }
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rajdhani',system-ui,sans-serif;overflow-x:clip}
-.font-display{font-family:'Orbitron',system-ui,sans-serif}
-.text-gradient{background:linear-gradient(92deg,#00D4FF 0%,#65F5B8 48%,#00FF88 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.glass{background:var(--card);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
-.neon-card{position:relative;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
-.neon-card:hover{transform:translateY(-5px);border-color:rgba(0,255,136,.65);box-shadow:0 18px 55px rgba(0,212,255,.18),0 0 0 1px rgba(0,255,136,.18),0 0 34px rgba(0,255,136,.16)}
-.neon-card.blue:hover{border-color:rgba(0,212,255,.7);box-shadow:0 18px 55px rgba(0,212,255,.22),0 0 34px rgba(0,212,255,.18)}
-@keyframes pulseGlow{0%,100%{filter:drop-shadow(0 0 14px rgba(0,212,255,.65)) drop-shadow(0 0 30px rgba(0,255,136,.18))}50%{filter:drop-shadow(0 0 24px rgba(0,255,136,.75)) drop-shadow(0 0 44px rgba(0,212,255,.28))}}
-@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes dashMove{to{stroke-dashoffset:-120}}
-@keyframes scan{0%{top:8%}100%{top:88%}}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.pulse-glow{animation:pulseGlow 3.2s ease-in-out infinite}
-.logo-glow-subtle{filter:drop-shadow(0 0 8px rgba(0,212,255,.28)) drop-shadow(0 0 14px rgba(0,255,136,.14))}
-.float-y{animation:floatY 4.5s ease-in-out infinite}
-.circuit{stroke-dasharray:8 8;animation:dashMove 4s linear infinite}
-.scan-line{animation:scan 2.8s ease-in-out infinite alternate}
-.ticker-track{animation:ticker 26s linear infinite}
-.hexagon{clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%)}
-.qr-grid{background-image:linear-gradient(#050A19 2px,transparent 2px),linear-gradient(90deg,#050A19 2px,transparent 2px);background-size:12px 12px}
-::selection{background:#00FF88;color:#050A19}
+::selection { background: var(--cyan); color: #04263b; }
+
+/* Tipo de texto de los títulos, como el de la versión V2 y el del
+   imagotipo adjunto: letras anchas tipo tecnológico. La fuente
+   "Symbol" de Windows/Mac convierte las letras latinas en griegas,
+   por eso se usa Orbitron, de la misma familia visual. */
+.display {
+  font-family: "Orbitron", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+/* degradado horizontal del imagotipo adjunto: azul, cian y verde */
+.grad-text {
+  background: linear-gradient(92deg, #0a5cff 0%, var(--cyan) 52%, var(--green) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(140, 210, 250, 0.85);
+}
+@media (max-width: 640px) {
+  .outline-word { -webkit-text-stroke-width: 1.4px; }
+}
+.circuit-bg {
+  background-image:
+    radial-gradient(560px 340px at 12% -4%, rgba(31, 123, 255, 0.28), transparent 65%),
+    radial-gradient(620px 380px at 92% 6%, rgba(37, 217, 141, 0.16), transparent 65%),
+    linear-gradient(rgba(125, 196, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 196, 238, 0.05) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+}
+/* líneas animadas más delgadas, como las de la versión de referencia:
+   segmentos de línea finos (no puntos) que avanzan por el recorrido;
+   el desplazamiento es múltiplo del periodo 9 + 7 para que no salte */
+.dotted-path {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-dasharray: 9 7;
+  animation-name: dotted-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes dotted-flow {
+  to { stroke-dashoffset: -100; }
+}
+.dotted-node {
+  animation: dotted-node-pulse 2.4s ease-in-out infinite;
+}
+@keyframes dotted-node-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(37, 217, 141, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(37, 217, 141, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 217, 141, 0); }
+}
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .dotted-path, .dotted-node { animation: none; }
+  html { scroll-behavior: auto; }
+}

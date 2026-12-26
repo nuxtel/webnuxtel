@@ -1,251 +1,942 @@
-import { useEffect, useState } from "react";
-import qrUrl from "container:///mnt/data/src/assets/15bce18d7f854851-img-u7533220010014339043-1.png";
-import hexagonUrl from "container:///mnt/data/src/assets/956395d4e05b182e-image_20261130_160652.webp";
-import isologoUrl from "container:///mnt/data/src/assets/dc3dc094b1d67bca-img-u7533258875576642444-1.png";
-import { ShieldCheck, Wrench, Video, Eye, Laptop, MessageCircle, MapPin, Mail, Globe, ArrowRight, CheckCircle2, Sparkles, MonitorSmartphone, Database, FileCheck2, GraduationCap, Headset, ChevronDown, Clock, Phone } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowUpRight,
+  Calculator,
+  Check,
+  ChevronDown,
+  Cookie,
+  FileText,
+  Globe,
+  LifeBuoy,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Monitor,
+  ShieldCheck,
+  ShoppingBag,
+  TrendingUp,
+  Video,
+  Wrench,
+  X,
+} from "lucide-react";
+import "./index.css";
+import imagotipoUrl from "container:///mnt/data/src/assets/620cce85202a001f-img-u7542669904627165164-1.png?width=1200";
+import hexagonoUrl from "container:///mnt/data/src/assets/7ea26e7a094a2fe9-img-u7542691016538775466-1.png?width=256";
+/* El imagotipo y el hexágono suelto son exactamente las imágenes
+   adjuntas por el usuario, sin redibujarlas. El hexágono adjunto se
+   usa igual en el encabezado, en el pie y como favicon, para que
+   quede uniforme en los tres sitios. */
 
-const WA = "https://wa.me/593995602624";
-const WA_DEMO = "https://wa.me/593995602624?text=Hola%20NUXTEL%2C%20quiero%20una%20demo%20de%20Odoo";
+/* ------------------------------------------------------------------ */
+/*  Hexágono adjunto: el mismo en encabezado, pie y favicon           */
+/* ------------------------------------------------------------------ */
 
-const services = [
-  { icon: Wrench, title: "SOPORTE TI", color: "blue", desc: "Asistencia técnica especializada 24/7 para que tu operación nunca se detenga.", tags: ["Redes", "Software", "Hardware", "Mantenimiento preventivo y correctivo"] },
-  { icon: Video, title: "INSTALACIÓN Y MANTENIMIENTO DE VIDEO SEGURIDAD", color: "green", desc: "Sistemas de cámaras IP, CCTV, DVR/NVR con configuración y monitoreo profesional.", tags: ["Cámaras IP", "CCTV", "DVR / NVR", "Monitoreo profesional"] },
-  { icon: Eye, title: "VIGILANCIA", color: "blue", desc: "Monitoreo, alarmas y control de accesos. Seguridad 360° para tu empresa y hogar.", tags: ["Monitoreo", "Alarmas", "Control de accesos", "Seguridad 360°"] },
-  { icon: Laptop, title: "VENTA DE COMPUTADORAS, REPUESTOS Y ACCESORIOS", color: "green", desc: "Laptops, componentes, periféricos e insumos tecnológicos originales.", tags: ["Laptops", "Componentes", "Periféricos", "Insumos originales"] },
-];
-
-const odoo = [
-  { icon: MonitorSmartphone, title: "Gestión Administrativa", desc: "CRM, Ventas, Compras, Inventario y Proyectos en una sola plataforma conectada.", points: ["CRM y Ventas", "Compras e Inventario", "Proyectos"] },
-  { icon: Database, title: "Contabilidad Integral", desc: "Contabilidad, bancos, conciliación y reportes financieros en tiempo real.", points: ["Bancos", "Conciliación", "Reportes en tiempo real"] },
-  { icon: FileCheck2, title: "Facturación Electrónica SRI Ecuador", desc: "Facturas electrónicas autorizadas por el SRI, notas de crédito, retenciones y guías de remisión. 100% legal en Ecuador.", points: ["Facturas autorizadas", "Notas de crédito", "Retenciones y guías"] },
-  { icon: GraduationCap, title: "Implementación y Capacitación", desc: "Instalación, configuración personalizada, migración de datos y capacitación para tu equipo.", points: ["Configuración a medida", "Migración de datos", "Capacitación"] },
-  { icon: Headset, title: "Soporte y Mantenimiento Odoo", desc: "Acompañamiento continuo, actualizaciones y soporte técnico especializado.", points: ["Acompañamiento continuo", "Actualizaciones", "Soporte especializado"] },
-];
-
-const products = ["Laptop HP", "Laptop Dell", "Impresora Epson", "Cámaras Hikvision", "DVR", "UPS Forza", "SSD", "Memoria RAM", "Teclado Logitech", "Mouse", "Router", "Disco Duro"];
-
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [company, setCompany] = useState("");
-  const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    document.title = "Nuxtel integrando tecnología | Soporte TI, Video Seguridad, Vigilancia, Computadoras y Odoo en Quito Ecuador";
-    const setMeta = (nameAttr: string, content: string, isProp = false) => {
-      const sel = isProp ? `meta[property="${nameAttr}"]` : `meta[name="${nameAttr}"]`;
-      let el = document.querySelector(sel) as HTMLMetaElement | null;
-      if (!el) { el = document.createElement("meta"); if (isProp) el.setAttribute("property", nameAttr); else el.setAttribute("name", nameAttr); document.head.appendChild(el); }
-      el.setAttribute("content", content);
-    };
-    setMeta("description", "Nuxtel integrando tecnología — NUXTEL en Quito Ecuador: Soporte TI, instalación y mantenimiento de video seguridad, vigilancia, venta de computadoras, repuestos y accesorios, y Odoo contabilidad y facturación electrónica SRI");
-    setMeta("keywords", "soporte TI Quito, cámaras de seguridad Quito, video vigilancia Quito, venta computadoras Quito, repuestos computadoras, accesorios tecnológicos, Odoo Ecuador, facturación electrónica SRI, contabilidad Odoo Quito, NUXTEL");
-    setMeta("og:title", "Nuxtel integrando tecnología", true);
-    setMeta("og:description", "Nuxtel integrando tecnología — Soluciones Tecnológicas Integrales para tu empresa y hogar en Quito, Ecuador.", true);
-    let favicon = document.querySelector('link[rel="icon"]') as HTMLLinkElement | null;
-    if (!favicon) { favicon = document.createElement("link"); favicon.setAttribute("rel", "icon"); document.head.appendChild(favicon); }
-    favicon.setAttribute("href", hexagonUrl);
-    favicon.setAttribute("type", "image/png");
-    const ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.textContent = JSON.stringify({"@context":"https://schema.org","@type":"LocalBusiness",name:"NUXTEL",url:"https://todotec.nuxtel.net",telephone:"+593995602624",email:"soporte@nuxtel.net",priceRange:"$$",address:{ "@type":"PostalAddress", streetAddress:"Laureles Oe1-184 y Pasaje Dulcamara", addressLocality:"Quito", addressCountry:"EC" }, openingHours:"Mo-Fr 09:00-18:00"});
-    document.head.appendChild(ld);
-    return () => { ld.remove(); };
-  }, []);
-
-  const sendWhatsApp = (e: React.FormEvent) => {
-    e.preventDefault();
-    const text = `Hola NUXTEL, soy ${name || "—"}${company ? ` de ${company}` : ""}. ${message || "Quiero información sobre sus servicios."}`;
-    window.open(`https://wa.me/593995602624?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    setSent(true);
-  };
-
+function Hexagon({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }} className="min-h-screen w-full bg-[var(--bg)] text-[var(--ink)] overflow-x-clip">
-      {/* Filtro SVG: convierte el blanco del PNG en transparente (clave por luminancia)
-          y lo combina con mix-blend-mode: screen para que no se vea ningún cuadro blanco. */}
-      <svg aria-hidden="true" focusable="false" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
-        <defs>
-          <filter id="nuxtel-white-key" colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
-            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 0 2.9" />
-          </filter>
-        </defs>
-      </svg>
-      {/* HEADER */}
-      <header data-safe-area-sticky-top style={{ top: "var(--safe-area-inset-top)" }} className="sticky z-50 border-b border-white/10 bg-[#050A19]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <a href="#inicio" className="flex min-w-0 items-center gap-2.5 bg-[#050A19]" aria-label="NUXTEL — Ir al inicio">
-            <img src={hexagonUrl} alt="NUXTEL — Hexágono" className="block h-10 w-10 shrink-0" style={{ objectFit: "contain", background: "#050A19", borderRadius: 0, display: "block" }} />
-            <span className="flex min-w-0 flex-col leading-none">
-              <span className="font-display text-lg font-black tracking-[0.14em] text-white sm:text-xl">NUXTEL</span>
-              <span className="text-[10px] font-bold tracking-[0.22em] text-[#00FF88]">INTEGRANDO TECNOLOGÍA</span>
+    <img
+      src={hexagonoUrl}
+      alt=""
+      aria-hidden="true"
+      className={`${className} shrink-0 rounded-[10px] object-cover shadow-[0_0_14px_rgba(31,200,232,0.45)] ring-1 ring-[var(--line)]`}
+    />
+  );
+}
+
+/** Imagotipo completo: la imagen adjunta tal cual, sin redibujar.
+ *  mix-blend-screen funde su fondo azul casi negro con el fondo de la
+ *  página para que no se vea el rectángulo de la imagen. */
+function Isologo({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src={imagotipoUrl}
+      alt="NUXTEL, integrando tecnología"
+      className={`${className} mix-blend-screen`}
+    />
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Líneas animadas, como las de la versión V2: recorridos tipo        */
+/*  circuito cuyos segmentos de línea avanzan sin parar                */
+/* ------------------------------------------------------------------ */
+
+function DottedLines({ className = "" }: { className?: string }) {
+  const paths = [
+    { d: "M-20 110 H400 L465 175 H1220", stroke: "#1fc8e8", duration: "2.6s", reverse: false },
+    { d: "M-20 495 H285 L350 430 H745 L810 495 H1220", stroke: "#25d98d", duration: "3.4s", reverse: true },
+    { d: "M175 -20 V175 L240 240 V620", stroke: "#1f7bff", duration: "3s", reverse: false },
+    { d: "M1030 -20 V130 L965 195 V620", stroke: "#1fc8e8", duration: "3.8s", reverse: true },
+    { d: "M-20 305 H150 L215 370 H560", stroke: "#25d98d", duration: "2.2s", reverse: false },
+    { d: "M1220 320 H1050 L985 255 H700", stroke: "#1f7bff", duration: "2.9s", reverse: true },
+  ];
+  const nodes: Array<[number, number, string]> = [
+    [400, 110, "#1fc8e8"], [465, 175, "#25d98d"], [285, 495, "#25d98d"],
+    [810, 495, "#1fc8e8"], [175, 175, "#1f7bff"], [1030, 130, "#1fc8e8"],
+    [215, 370, "#25d98d"], [985, 255, "#1f7bff"],
+  ];
+  return (
+    <svg
+      viewBox="0 0 1200 600"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+    >
+      {paths.map((p) => (
+        <path
+          key={p.d}
+          d={p.d}
+          stroke={p.stroke}
+          strokeWidth="0.8"
+          className="dotted-path"
+          style={{
+            animationDuration: p.duration,
+            animationDirection: p.reverse ? "reverse" : "normal",
+          }}
+        />
+      ))}
+      {nodes.map(([cx, cy, fill]) => (
+        <rect
+          key={`${cx}-${cy}`}
+          x={cx - 5}
+          y={cy - 0.4}
+          width="10"
+          height="0.8"
+          rx="0.4"
+          fill={fill}
+          className="dotted-node"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  QR real (versión 3, nivel M, modo byte) generado en el navegador   */
+/* ------------------------------------------------------------------ */
+
+function qrModules(text: string): boolean[][] {
+  const size = 29; // versión 3
+  const eccLen = 26;
+  const dataLen = 44; // codewords de datos V3-M
+  const bytes = Array.from(new TextEncoder().encode(text));
+
+  // --- flujo de bits de datos ---
+  const bits: number[] = [];
+  const push = (val: number, len: number) => {
+    for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+  };
+  push(0b0100, 4);
+  push(bytes.length, 8);
+  bytes.forEach((b) => push(b, 8));
+  push(0, Math.min(4, dataLen * 8 - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+  const data: number[] = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let b = 0;
+    for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+    data.push(b);
+  }
+  for (let pad = 0xec; data.length < dataLen; pad ^= 0xec ^ 0x11) data.push(pad);
+
+  // --- Reed-Solomon ---
+  const mul = (x: number, y: number) => {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11d);
+      if (((y >>> i) & 1) !== 0) z ^= x;
+    }
+    return z & 0xff;
+  };
+  const divisor = new Array(eccLen).fill(0);
+  divisor[eccLen - 1] = 1;
+  let root = 1;
+  for (let i = 0; i < eccLen; i++) {
+    for (let j = 0; j < divisor.length; j++) {
+      divisor[j] = mul(divisor[j], root);
+      if (j + 1 < divisor.length) divisor[j] ^= divisor[j + 1];
+    }
+    root = mul(root, 0x02);
+  }
+  const ecc = new Array(eccLen).fill(0);
+  for (const b of data) {
+    const factor = b ^ ecc.shift();
+    ecc.push(0);
+    for (let i = 0; i < ecc.length; i++) ecc[i] ^= mul(divisor[i], factor);
+  }
+
+  const allBits: number[] = [];
+  [...data, ...ecc].forEach((b) => push2(allBits, b));
+  function push2(arr: number[], b: number) {
+    for (let i = 7; i >= 0; i--) arr.push((b >>> i) & 1);
+  }
+  for (let i = 0; i < 7; i++) allBits.push(0); // bits de resto V3
+
+  // --- módulos de función ---
+  const mod: boolean[][] = Array.from({ length: size }, () => new Array(size).fill(false));
+  const fn: boolean[][] = Array.from({ length: size }, () => new Array(size).fill(false));
+  const setFn = (x: number, y: number, v: boolean) => {
+    if (x >= 0 && x < size && y >= 0 && y < size) { mod[y][x] = v; fn[y][x] = true; }
+  };
+  for (let i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+  const finder = (cx: number, cy: number) => {
+    for (let dy = -4; dy <= 4; dy++)
+      for (let dx = -4; dx <= 4; dx++) {
+        const dist = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+      }
+  };
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  for (let dy = -2; dy <= 2; dy++)
+    for (let dx = -2; dx <= 2; dx++)
+      setFn(22 + dx, 22 + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+  // reserva de bits de formato
+  for (let i = 0; i < 6; i++) setFn(8, i, true);
+  setFn(8, 7, true); setFn(8, 8, true); setFn(7, 8, true);
+  for (let i = 9; i < 15; i++) setFn(14 - i, 8, true);
+  for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, true);
+  for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, true);
+  setFn(8, size - 8, true);
+
+  // --- colocación de datos en zigzag, máscara 0 ---
+  let k = 0;
+  for (let right = size - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let vert = 0; vert < size; vert++) {
+      for (let j = 0; j < 2; j++) {
+        const x = right - j;
+        const upward = ((right + 1) & 2) === 0;
+        const y = upward ? size - 1 - vert : vert;
+        if (!fn[y][x]) {
+          let bit = k < allBits.length ? allBits[k++] === 1 : false;
+          if ((x + y) % 2 === 0) bit = !bit;
+          mod[y][x] = bit;
+        }
+      }
+    }
+  }
+
+  // --- bits de formato: nivel M (00), máscara 0 ---
+  const fmtData = 0;
+  let rem = fmtData;
+  for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+  const fmt = ((fmtData << 10) | rem) ^ 0x5412;
+  const getBit = (i: number) => ((fmt >>> i) & 1) !== 0;
+  for (let i = 0; i <= 5; i++) setFn(8, i, getBit(i));
+  setFn(8, 7, getBit(6));
+  setFn(8, 8, getBit(7));
+  setFn(7, 8, getBit(8));
+  for (let i = 9; i < 15; i++) setFn(14 - i, 8, getBit(i));
+  for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, getBit(i));
+  for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, getBit(i));
+  setFn(8, size - 8, true);
+  return mod;
+}
+
+function QrCode({ value, className = "" }: { value: string; className?: string }) {
+  const modules = useMemo(() => qrModules(value), [value]);
+  const quiet = 2;
+  const n = modules.length + quiet * 2;
+  const path = useMemo(() => {
+    let d = "";
+    modules.forEach((row, y) =>
+      row.forEach((on, x) => {
+        if (on) d += `M${x + quiet} ${y + quiet}h1v1h-1z`;
+      }),
+    );
+    return d;
+  }, [modules]);
+  return (
+    <svg viewBox={`0 0 ${n} ${n}`} className={className} role="img"
+      aria-label={`Código QR de contacto de NUXTEL: ${value}`}>
+      <rect width={n} height={n} fill="#ffffff" />
+      <path d={path} fill="#07182b" />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Contenido                                                          */
+/* ------------------------------------------------------------------ */
+
+const WHATSAPP = "https://wa.me/593995602624";
+const TIENDAS = [
+  { label: "pymes", href: "https://pymes.nuxtel.net/shop", note: "Tienda para pymes" },
+  { label: "Globalstore", href: "https://globalstore.nuxtel.net/shop", note: "Tienda global" },
+];
+const NAV = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Odoo", href: "#odoo" },
+  { label: "SEO", href: "#seo" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+const SERVICIOS = [
+  {
+    icon: LifeBuoy,
+    title: "Soporte TI",
+    text: "Soporte técnico para tu empresa: diagnóstico, mantenimiento preventivo y correctivo, y asistencia cuando algo deja de funcionar.",
+  },
+  {
+    icon: Video,
+    title: "Videovigilancia",
+    text: "Instalación y mantenimiento de sistemas de seguridad por video y vigilancia para oficinas, locales y bodegas.",
+  },
+  {
+    icon: Monitor,
+    title: "Equipos y tecnología",
+    text: "Venta de productos tecnológicos, computadoras, repuestos y accesorios, con asesoría para elegir lo que tu operación necesita.",
+  },
+  {
+    icon: Wrench,
+    title: "Instalación y mantenimiento",
+    text: "Puesta en marcha de equipos y redes, cableado y mantenimiento programado para que la tecnología no se detenga.",
+  },
+  {
+    icon: Calculator,
+    title: "Odoo administrativo y contable",
+    text: "Solución administrativa, contable y de facturación electrónica con Odoo, adaptada a la normativa de Ecuador.",
+    href: "#odoo",
+  },
+  {
+    icon: TrendingUp,
+    title: "SEO para tus clientes",
+    text: "Posicionamiento en los principales buscadores para que los clientes que buscan tus productos te encuentren primero.",
+    href: "#seo",
+  },
+];
+
+const ODOO_PUNTOS = [
+  "Administración de ventas, compras, inventario y clientes en un solo sistema",
+  "Contabilidad integrada con tus operaciones diarias",
+  "Facturación electrónica conforme a los requisitos del SRI",
+  "Tiendas en línea conectadas con tu inventario: pymes y Globalstore",
+];
+
+const SEO_PUNTOS = [
+  "Títulos y descripciones pensados para lo que tus clientes buscan",
+  "Palabras clave de tus productos y servicios en Ecuador",
+  "Páginas rápidas y claras para los principales buscadores",
+  "Ficha y datos de contacto consistentes: nuxtel.net, correo y WhatsApp",
+];
+
+/* ------------------------------------------------------------------ */
+/*  Cabecera con menú Tiendas (a la izquierda de Inicio)               */
+/* ------------------------------------------------------------------ */
+
+function Header({ policy = false }: { policy?: boolean }) {
+  const [tiendasOpen, setTiendasOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const base = policy ? "/" : "";
+  return (
+    <header
+      data-safe-area-sticky-top
+      className="sticky z-40 border-b border-[var(--line)] bg-[rgba(5,15,28,0.92)] backdrop-blur"
+      style={{ top: "var(--safe-area-inset-top)" }}
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
+        <a href={policy ? "#inicio" : "#inicio"} className="flex items-center gap-2.5" aria-label="NUXTEL, inicio">
+          <Hexagon className="h-10 w-10" />
+          <span className="leading-none">
+            <span className="display grad-text block text-lg tracking-wide">NUXTEL</span>
+            <span className="block text-[10px] font-semibold tracking-[0.22em] text-[var(--muted)]">
+              INTEGRANDO TECNOLOGÍA
             </span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          className="ml-auto rounded-lg border border-[var(--line)] p-2 text-[var(--ink)] lg:hidden"
+        >
+          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+
+        <nav
+          aria-label="Principal"
+          className={`${menuOpen ? "flex" : "hidden"} w-full flex-col gap-1 pb-2 lg:ml-auto lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-1 lg:pb-0`}
+        >
+          {/* Tiendas, a la izquierda de Inicio */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setTiendasOpen((v) => !v)}
+              aria-expanded={tiendasOpen}
+              aria-haspopup="true"
+              className="flex w-full items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--surface)] lg:w-auto"
+            >
+              <ShoppingBag className="h-4 w-4 text-[var(--green)]" />
+              Tiendas
+              <ChevronDown className={`h-4 w-4 transition-transform ${tiendasOpen ? "rotate-180" : ""}`} />
+            </button>
+            {tiendasOpen && (
+              <div className="mt-1 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl shadow-black/50 lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:w-64">
+                {TIENDAS.map((t) => (
+                  <a
+                    key={t.href}
+                    href={t.href}
+                    target="_blank"
+                    rel="noopener"
+                    onClick={() => { setTiendasOpen(false); setMenuOpen(false); }}
+                    className="flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-[var(--surface-2)]"
+                  >
+                    <span>
+                      <span className="block text-sm font-bold">{t.label}</span>
+                      <span className="block text-xs text-[var(--muted)]">{t.note} · {t.href.replace("https://", "")}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--cyan)]" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {NAV.map((item) => (
+            <a
+              key={item.href}
+              href={`${base}${item.href}`}
+              onClick={() => setMenuOpen(false)}
+              className="rounded-full px-3.5 py-2 text-sm font-semibold text-[var(--muted)] transition hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={WHATSAPP}
+            target="_blank"
+            rel="noopener"
+            className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--green)] px-4 py-2 text-sm font-bold text-[#04331d] transition hover:brightness-110 lg:ml-2 lg:mt-0"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp
           </a>
-          <nav className="hidden items-center gap-6 text-sm font-semibold tracking-wide lg:flex" aria-label="Menú principal">
-            <a className="hover:text-[#00D4FF]" href="#inicio">Inicio</a><a className="hover:text-[#00D4FF]" href="#servicios">Servicios</a><a className="hover:text-[#00D4FF]" href="#odoo">Odoo</a><a className="hover:text-[#00D4FF]" href="#productos">Productos</a><a className="hover:text-[#00D4FF]" href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Pie con los dos botones de políticas                               */
+/* ------------------------------------------------------------------ */
+
+function Footer() {
+  return (
+    <footer className="border-t border-[var(--line)] bg-[var(--bg-2)]">
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-8">
+          <div>
+            <div className="flex items-center gap-3">
+              <Hexagon className="h-12 w-12" />
+              <span className="display text-xl tracking-wide">NUXTEL 2027</span>
+            </div>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
+              Integrando tecnología en Quito, Ecuador. Soporte TI, videovigilancia,
+              equipos, Odoo y SEO.
+            </p>
+            <p className="mt-3 flex items-center gap-2 text-sm text-[var(--muted)]">
+              <MapPin className="h-4 w-4 shrink-0 text-[var(--cyan)]" />
+              Laureles Oe1-184 y pasaje Dulcamara, Quito, Ecuador
+            </p>
+          </div>
+
+          <nav aria-label="Tiendas" className="min-w-[160px]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Tiendas</h2>
+            <ul className="mt-3 space-y-2 text-sm font-semibold">
+              {TIENDAS.map((t) => (
+                <li key={t.href}>
+                  <a href={t.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:text-[var(--cyan)]">
+                    {t.label} <ArrowUpRight className="h-3.5 w-3.5 text-[var(--cyan)]" />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="https://todotec.nuxtel.net" target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:text-[var(--cyan)]">
+                  todotec.nuxtel.net <ArrowUpRight className="h-3.5 w-3.5 text-[var(--cyan)]" />
+                </a>
+              </li>
+            </ul>
           </nav>
-          <div className="flex items-center gap-2">
-            <a href={WA} target="_blank" rel="noopener" className="hidden items-center gap-2 rounded-full bg-[#00FF88] px-4 py-2.5 text-sm font-bold text-[#050A19] shadow-[0_0_22px_rgba(0,255,136,.45)] hover:brightness-110 sm:flex"><MessageCircle size={17} /> WhatsApp</a>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 lg:hidden" aria-label="Abrir menú" aria-expanded={menuOpen}><ChevronDown className={menuOpen ? "rotate-180" : ""} /></button>
+
+          <div className="min-w-[220px]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Legal</h2>
+            <div className="mt-3 flex flex-col items-start gap-2.5">
+              <a
+                href="#privacy"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold transition hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+              >
+                <FileText className="h-4 w-4 text-[var(--cyan)]" />
+                Políticas de privacidad
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#cookie-policy"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold transition hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+              >
+                <Cookie className="h-4 w-4 text-[var(--cyan)]" />
+                Cookie policy
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
-        {menuOpen && <nav className="border-t border-white/10 px-4 py-3 lg:hidden" aria-label="Menú móvil"><div className="grid gap-1 text-base font-semibold">{["Inicio","Servicios","Odoo","Productos","Contacto"].map(x => <a key={x} href={`#${x.toLowerCase()}`} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/5">{x}</a>)}<a href={WA} target="_blank" rel="noopener" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#00FF88] px-4 py-3 font-bold text-[#050A19]"><MessageCircle size={18}/> WhatsApp +593 995602624</a></div></nav>}
-      </header>
+        <p className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[var(--line)] pt-5 text-xs text-[var(--muted)]">
+          <span>© 2027 NUXTEL · nuxtel.net · soporte@nuxtel.net · +593 995602624</span>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://www.meta.ai/share/a/43a82bb2-4e7d-49f5-bda1-0a4ceee5d976"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1 font-semibold hover:text-[var(--cyan)]"
+          >
+            Versión de referencia de las líneas animadas
+            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--cyan)]" />
+          </a>
+        </p>
+      </div>
+    </footer>
+  );
+}
 
+/* ------------------------------------------------------------------ */
+/*  Páginas de políticas (privacy / cookie-policy)                     */
+/* ------------------------------------------------------------------ */
+
+type PolicySection = { title: string; body: string[] };
+
+const PRIVACY: PolicySection[] = [
+  {
+    title: "Responsable del tratamiento",
+    body: [
+      "NUXTEL, de Franklin Vicente Quezada Orozco, es responsable del tratamiento de los datos personales recogidos en nuxtel.net, todotec.nuxtel.net, pymes.nuxtel.net y globalstore.nuxtel.net. Contacto: soporte@nuxtel.net, Laureles Oe1-184 y pasaje Dulcamara, Quito, Ecuador.",
+      "Esta política se rige por la Ley Orgánica de Protección de Datos Personales (LOPDP) de Ecuador. Última actualización: diciembre de 2026.",
+    ],
+  },
+  {
+    title: "Datos que tratamos",
+    body: [
+      "Datos de contacto que nos entregas (nombre, correo, teléfono o WhatsApp), datos técnicos de navegación (dirección IP, navegador y páginas visitadas), datos de cliente y de facturación necesarios para venderte productos y servicios, y el contenido de tus mensajes de soporte.",
+    ],
+  },
+  {
+    title: "Finalidades y base legal",
+    body: [
+      "Atender tus consultas y pedidos, prestar soporte TI y los servicios contratados, emitir facturación electrónica, gestionar las tiendas en línea y mejorar el sitio. La base legal es tu consentimiento, la ejecución del contrato contigo y el cumplimiento de obligaciones legales y tributarias.",
+    ],
+  },
+  {
+    title: "Cookies",
+    body: [
+      "Usamos cookies técnicas y de preferencias para que el sitio y las tiendas Odoo funcionen. El detalle está en nuestra Cookie policy.",
+    ],
+  },
+  {
+    title: "Encargados y destinatarios",
+    body: [
+      "Podemos apoyarnos en proveedores de alojamiento, correo, mensajería y analítica que tratan datos por cuenta de NUXTEL. No vendemos tus datos personales. Solo los comunicamos a autoridades cuando la ley lo exige.",
+    ],
+  },
+  {
+    title: "Conservación y seguridad",
+    body: [
+      "Conservamos los datos mientras dure la relación contigo y los plazos legales de facturación. Aplicamos medidas técnicas y organizativas razonables para protegerlos frente a accesos no autorizados.",
+    ],
+  },
+  {
+    title: "Tus derechos",
+    body: [
+      "Puedes ejercer tus derechos de acceso, rectificación, actualización, eliminación, oposición y portabilidad (derechos ARCO y demás reconocidos por la LOPDP) escribiendo a soporte@nuxtel.net. Responderemos en los plazos que marca la ley.",
+    ],
+  },
+];
+
+const COOKIES: PolicySection[] = [
+  {
+    title: "Qué son las cookies",
+    body: [
+      "Las cookies son pequeños archivos que el sitio guarda en tu navegador para recordar tu sesión y tus preferencias. Esta política aplica a nuxtel.net y a las tiendas Odoo pymes.nuxtel.net y globalstore.nuxtel.net. Última actualización: 22 de diciembre de 2026.",
+    ],
+  },
+  {
+    title: "Cookies técnicas (necesarias)",
+    body: [
+      "session_id: mantiene tu sesión en la tienda Odoo. frontend_lang: recuerda el idioma elegido. website_cookies_bar: recuerda que aceptaste el aviso de cookies. tz: guarda tu zona horaria para mostrar horarios correctos.",
+    ],
+  },
+  {
+    title: "Cookies de preferencias y analíticas",
+    body: [
+      "Las de preferencias recuerdan ajustes como idioma o moneda. Si Google Analytics está activo, puede usar _ga y _gid para medir visitas de forma agregada; si no está activo, esas cookies no se instalan.",
+    ],
+  },
+  {
+    title: "Cookies publicitarias",
+    body: [
+      "Solo se usarían si activamos campañas que las requieran, y se informaría en esta página antes de instalarlas.",
+    ],
+  },
+  {
+    title: "Cómo gestionarlas",
+    body: [
+      "Puedes bloquear o borrar las cookies desde los ajustes de tu navegador. Si bloqueas las técnicas, la tienda puede dejar de funcionar (por ejemplo, el carrito o el inicio de sesión).",
+    ],
+  },
+  {
+    title: "Tus derechos y contacto",
+    body: [
+      "Para ejercer tus derechos sobre tus datos personales conforme a la LOPDP, escribe a soporte@nuxtel.net.",
+    ],
+  },
+];
+
+function PolicyPage({ kind }: { kind: "privacy" | "cookies" }) {
+  const isPrivacy = kind === "privacy";
+  const sections = isPrivacy ? PRIVACY : COOKIES;
+  return (
+    <>
+      <Header policy />
+      <main className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6">
+        <div className="flex items-center gap-3 text-[var(--cyan)]">
+          {isPrivacy ? <ShieldCheck className="h-6 w-6" /> : <Cookie className="h-6 w-6" />}
+          <span className="text-sm font-bold uppercase tracking-[0.2em]">NUXTEL · nuxtel.net</span>
+        </div>
+        <h1 className="display mt-4 text-3xl leading-snug sm:text-4xl">
+          {isPrivacy ? "Políticas de privacidad" : "Cookie policy"}
+        </h1>
+        <p className="mt-3 text-sm text-[var(--muted)]">
+          {isPrivacy
+            ? "Política de Privacidad de NUXTEL · diciembre de 2026"
+            : "Política de Cookies de NUXTEL · 22 de diciembre de 2026"}
+        </p>
+        <div className="mt-10 space-y-9">
+          {sections.map((s, i) => (
+            <section key={s.title}>
+              <h2 className="display text-xl">
+                <span className="mr-2 text-[var(--cyan)]">{i + 1}.</span>
+                {s.title}
+              </h2>
+              {s.body.map((p) => (
+                <p key={p.slice(0, 32)} className="mt-2.5 leading-relaxed text-[var(--muted)]">{p}</p>
+              ))}
+            </section>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-wrap gap-3">
+          <a href="#inicio" className="rounded-full bg-[var(--blue)] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110">
+            Volver a la landing
+          </a>
+          <a
+            href={isPrivacy ? "#cookie-policy" : "#privacy"}
+            className="rounded-full border border-[var(--line)] px-5 py-2.5 text-sm font-bold transition hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+          >
+            {isPrivacy ? "Ver Cookie policy" : "Ver Políticas de privacidad"}
+          </a>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Landing                                                            */
+/* ------------------------------------------------------------------ */
+
+function Landing() {
+  return (
+    <>
+      <Header />
       <main>
         {/* HERO */}
-        <section id="inicio" className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <svg className="h-full w-full opacity-35" viewBox="0 0 1200 560" preserveAspectRatio="none"><g fill="none" stroke="#00D4FF" strokeWidth="1"><path className="circuit" d="M0 80 H240 L300 140 H520 M0 220 H180 L240 160 H620 M1200 420 H860 L800 360 H420 M1200 180 H900 L840 240 H620"/><circle cx="300" cy="140" r="5" fill="#00FF88" stroke="none"/><circle cx="800" cy="360" r="5" fill="#00D4FF" stroke="none"/><circle cx="620" cy="220" r="4" fill="#00FF88" stroke="none"/></g></svg>
-            <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#00D4FF]/20 blur-[90px]" /><div className="absolute right-0 top-40 h-72 w-72 rounded-full bg-[#00FF88]/15 blur-[90px]" />
-          </div>
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:py-20">
+        <section id="inicio" className="circuit-bg relative overflow-x-clip">
+          <DottedLines className="opacity-60" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-20">
             <div>
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#00FF88]/40 bg-[#00FF88]/10 px-3 py-1.5 text-xs font-bold tracking-widest text-[#00FF88]"><Sparkles size={14}/> +10 AÑOS DE EXPERIENCIA <span className="text-white/50">•</span> QUITO, ECUADOR</div>
-              <div className="relative mt-6" style={{ background: "transparent", padding: 0, marginTop: "1.5rem", marginLeft: 0, marginRight: 0, marginBottom: 0, overflow: "visible", maxWidth: "none" }}>
-                <h1 className="relative z-0 font-display text-[clamp(2.1rem,7vw,4.4rem)] font-black leading-[0.98] tracking-tight" style={{ paddingTop: "calc(3.1em + 14px)", overflow: "visible", maxWidth: "none" }}>
-                  <span className="relative inline-block" style={{ overflow: "visible", maxWidth: "none" }}>SERVICIOS
-                    {/* Isologo anclado a SERVICIOS: su caja mide exactamente lo mismo
-                        que la palabra completa, de la S inicial a la O final.
-                        Sin clip-path ni recorte: overflow visible en wrapper, h1 y contenedor. */}
-                    <span aria-hidden="true" className="block" style={{ position: "absolute", left: 0, bottom: "calc(100% + 14px)", width: "100%", maxWidth: "none", aspectRatio: "1.87", background: "transparent", padding: 0, margin: 0, border: 0, overflow: "visible" }}>
-                      <img src={isologoUrl} alt="" className="block h-full w-full" style={{ objectFit: "contain", display: "block", background: "transparent", padding: 0, margin: 0, maxWidth: "none", overflow: "visible", mixBlendMode: "screen", filter: "url(#nuxtel-white-key) drop-shadow(0 0 10px rgba(0,212,255,.35)) drop-shadow(0 0 18px rgba(0,255,136,.18))" }} />
-                    </span>
-                  </span>
-                  <br /><span className="text-gradient">TECNOLÓGICOS</span>
-                </h1>
-                <span className="sr-only">NUXTEL — Integrando Tecnología</span>
+              <p className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[rgba(11,33,56,0.7)] px-3.5 py-1.5 text-xs font-bold tracking-wide text-[var(--muted)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--green)]" />
+                QUITO, ECUADOR · nuxtel.net
+              </p>
+              <h1 className="display mt-6 text-[clamp(1.9rem,5.6vw,3.3rem)] leading-[1.18]">
+                Tecnología que mantiene tu empresa{" "}
+                <span className="grad-text">en marcha</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+                Soporte TI, videovigilancia, equipos y repuestos, Odoo administrativo,
+                contable y de facturación electrónica, y SEO para que tus clientes te
+                encuentren en los principales buscadores.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={WHATSAPP} target="_blank" rel="noopener"
+                  className="pulse-ring inline-flex items-center gap-2 rounded-full bg-[var(--green)] px-6 py-3.5 font-bold text-[#04331d] transition hover:brightness-110">
+                  <MessageCircle className="h-5 w-5" /> Escríbenos por WhatsApp
+                </a>
+                <a href="#servicios"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[rgba(11,33,56,0.7)] px-6 py-3.5 font-bold transition hover:border-[var(--cyan)] hover:text-[var(--cyan)]">
+                  Ver servicios
+                </a>
               </div>
-              <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#C6D6E4] sm:text-xl">Soluciones Tecnológicas Integrales para tu empresa y hogar en Quito, Ecuador. Soporte, seguridad, equipos y gestión empresarial en un solo aliado.</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href={WA} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-[#00FF88] px-6 py-3.5 font-bold text-[#050A19] shadow-[0_0_32px_rgba(0,255,136,.45)] hover:brightness-110"><MessageCircle size={19}/> WhatsApp +593 995602624</a>
-                <a href="#servicios" className="flex items-center justify-center gap-2 rounded-full border border-[#00D4FF]/60 bg-[#00D4FF]/10 px-6 py-3.5 font-bold text-white hover:bg-[#00D4FF]/20">Ver Servicios <ArrowRight size={18}/></a>
-              </div>
-              <div className="mt-8 grid max-w-lg grid-cols-3 gap-3 text-center">
-                {[["24/7","Soporte TI"],["360°","Seguridad"],["100%","Legal SRI"]].map(([n,l]) => <div key={l} className="glass rounded-2xl px-2 py-3"><div className="font-display text-lg font-bold text-[#00D4FF]">{n}</div><div className="text-xs font-semibold text-[#9FB3C8]">{l}</div></div>)}
-              </div>
+              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+                <li className="inline-flex items-center gap-1.5"><Globe className="h-4 w-4 text-[var(--cyan)]" /> nuxtel.net</li>
+                <li className="inline-flex items-center gap-1.5"><Globe className="h-4 w-4 text-[var(--cyan)]" /> todotec.nuxtel.net</li>
+                <li className="inline-flex items-center gap-1.5"><Mail className="h-4 w-4 text-[var(--cyan)]" /> soporte@nuxtel.net</li>
+              </ul>
             </div>
-            <div className="relative">
-              <div className="float-y glass relative overflow-hidden rounded-[28px] p-5 shadow-[0_30px_80px_rgba(0,0,0,.45)]">
-                <div className="flex items-center justify-between"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]"/><i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]"/><i className="h-2.5 w-2.5 rounded-full bg-[#28C840]"/></span><span className="text-xs font-bold tracking-widest text-[#00FF88]">● SISTEMA ACTIVO</span></div>
-                <div className="mt-5 space-y-3">
-                  {[["Cámaras en línea","98%", "#00FF88"],["Red monitoreada","24/7","#00D4FF"],["Facturación SRI","Lista","#00FF88"]].map(([a,b,c]) => <div key={a} className="flex items-center justify-between rounded-xl border border-white/10 bg-black/30 px-4 py-3"><span className="flex items-center gap-2 font-semibold"><ShieldCheck size={18} style={{color:c}}/> {a}</span><b style={{color:c}}>{b}</b></div>)}
-                </div>
-                <div className="relative mt-5 overflow-hidden rounded-xl border border-[#00D4FF]/30 bg-[#050A19] p-4">
-                  <div className="scan-line absolute left-0 h-[2px] w-full bg-[#00FF88] shadow-[0_0_12px_#00FF88]" />
-                  <p className="text-xs font-bold tracking-widest text-[#9FB3C8]">MONITOREO • CÁMARA 04 — OFICINA</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2">{[1,2,3].map(i => <div key={i} className="grid h-16 place-items-center rounded-lg bg-[#0D1736] text-[#00D4FF]"><Video size={22}/></div>)}</div>
-                  <p className="mt-3 text-right text-xs text-[#00FF88]">REC 00:42:18 • QUITO</p>
-                </div>
+
+            <div className="relative mx-auto w-full max-w-[560px]">
+              <div className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-[#02061a] shadow-2xl shadow-black/60">
+                <Isologo className="block h-auto w-full" />
               </div>
-              <div className="absolute -bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/10 bg-[#0A122B] px-4 py-2 text-sm font-bold shadow-xl"><ShieldCheck size={16} className="text-[#00FF88]" /> Respuesta rápida en Quito</div>
+              <div className="absolute -top-5 right-4 rounded-2xl border border-[var(--line)] bg-[rgba(8,26,46,0.92)] px-4 py-3 shadow-xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--muted)]">Odoo + SRI</p>
+                <p className="text-sm font-bold">Facturación electrónica</p>
+              </div>
+              <div className="absolute -bottom-6 right-4 rounded-2xl border border-[var(--line)] bg-[rgba(8,26,46,0.92)] px-4 py-3 shadow-xl">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--muted)]">SEO</p>
+                <p className="text-sm font-bold">Que te encuentren primero</p>
+              </div>
             </div>
           </div>
-          <div className="border-y border-white/10 bg-black/25 py-3 overflow-hidden"><div className="ticker-track flex w-max gap-8 whitespace-nowrap text-sm font-bold tracking-[0.2em] text-[#9FB3C8]">{Array(2).fill(["SOPORTE TI •","VIDEO SEGURIDAD •","VIGILANCIA •","COMPUTADORAS •","ODOO •","FACTURACIÓN SRI •"].join(" ")).map((t,i)=><span key={i}>{t}</span>)}</div></div>
         </section>
 
-        {/* SERVICIOS */}
-        <section id="servicios" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-black tracking-[0.3em] text-[#00D4FF]">01 — SERVICIOS</p><h2 className="mt-2 font-display text-[clamp(1.7rem,5vw,2.8rem)] font-black leading-tight">Todo lo que tu empresa <span className="text-gradient">necesita para operar</span></h2></div><p className="max-w-md text-[#9FB3C8]">Cobertura técnica, seguridad y equipamiento con estándares profesionales y atención cercana en Quito.</p></div>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s) => <article key={s.title} className={`neon-card ${s.color} glass rounded-3xl p-5`}>
-              <div className={`grid h-12 w-12 place-items-center rounded-2xl ${s.color === "blue" ? "bg-[#00D4FF]/15 text-[#00D4FF]" : "bg-[#00FF88]/15 text-[#00FF88]"}`}><s.icon size={24}/></div>
-              <h3 className="mt-4 min-h-[54px] font-display text-[15px] font-bold leading-snug">{s.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#B9CBD9]">{s.desc}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">{s.tags.map(t => <span key={t} className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 text-xs font-semibold">{t}</span>)}</div>
-              <a href={WA} target="_blank" rel="noopener" className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-[#00FF88]">Cotizar servicio <ArrowRight size={15}/></a>
-            </article>)}
+        {/* SERVICIOS — isologo transparente sobre la palabra, hasta la O */}
+        <section id="servicios" className="relative overflow-x-clip border-t border-[var(--line)]">
+          <DottedLines className="opacity-40" />
+          <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+            <div className="mx-auto w-fit max-w-full">
+              {/* el imagotipo adjunto mide el ancho de SERVICI + la O (8 de 9 letras) */}
+              <Isologo className="block h-auto w-[88%] max-w-full" />
+              <h2 className="display outline-word whitespace-nowrap text-[clamp(1.85rem,8vw,5.3rem)] leading-[1.15] tracking-[0.01em]">
+                SERVICIOS
+              </h2>
+            </div>
+
+            <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICIOS.map((s) => {
+                const Icon = s.icon;
+                const card = (
+                  <>
+                    <span className="inline-flex rounded-2xl bg-[linear-gradient(135deg,rgba(31,123,255,0.25),rgba(37,217,141,0.2))] p-3 text-[var(--cyan)]">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <h3 className="display mt-4 text-base leading-relaxed">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{s.text}</p>
+                    {s.href && (
+                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-[var(--cyan)]">
+                        Ver más <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    )}
+                  </>
+                );
+                const cls = "block rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition hover:-translate-y-1 hover:border-[rgba(31,200,232,0.55)]";
+                return s.href ? (
+                  <a key={s.title} href={s.href} className={cls}>{card}</a>
+                ) : (
+                  <article key={s.title} className={cls}>{card}</article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
         {/* ODOO */}
-        <section id="odoo" className="relative overflow-hidden border-y border-[#00FF88]/20 bg-gradient-to-b from-[#07162B] to-[#050A19]">
-          <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div><div className="flex flex-wrap items-center gap-3"><p className="text-xs font-black tracking-[0.3em] text-[#00FF88]">02 — NUEVO</p><span className="rounded-full bg-[#00FF88] px-3 py-1 text-xs font-black text-[#050A19]">NUEVO</span></div>
-              <h2 className="mt-3 font-display text-[clamp(1.7rem,5vw,2.9rem)] font-black leading-tight">ODOO — GESTIÓN EMPRESARIAL <span className="text-gradient">INTELIGENTE</span></h2>
-              <p className="mt-3 max-w-2xl text-lg text-[#C6D6E4]">La solución administrativa, contable y de facturación electrónica que tu empresa necesita en Ecuador.</p></div>
-              <a href={WA_DEMO} target="_blank" rel="noopener" className="flex items-center justify-center gap-2 rounded-full bg-[#00FF88] px-6 py-4 font-bold text-[#050A19] shadow-[0_0_30px_rgba(0,255,136,.4)] hover:brightness-110">Solicitar Demo Odoo <ArrowRight size={18}/></a>
+        <section id="odoo" className="border-t border-[var(--line)] bg-[var(--bg-2)]">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--green)]">Odoo</p>
+              <h2 className="display mt-3 text-[clamp(1.55rem,4.4vw,2.55rem)] leading-[1.25]">
+                Solución administrativa, contable y de{" "}
+                <span className="grad-text">facturación electrónica</span>
+              </h2>
+              <p className="mt-4 leading-relaxed text-[var(--muted)]">
+                Con Odoo ordenas la administración de tu negocio y emites tus
+                comprobantes electrónicos sin salir del sistema, con tus tiendas
+                en línea conectadas al mismo inventario.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                {TIENDAS.map((t) => (
+                  <a key={t.href} href={t.href} target="_blank" rel="noopener"
+                    className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 py-3 text-sm font-bold transition hover:border-[var(--green)] hover:text-[var(--green)]">
+                    <ShoppingBag className="h-4 w-4 text-[var(--green)]" />
+                    Tienda {t.label} <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
             </div>
-            <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {odoo.map((o, i) => <article key={o.title} className={`neon-card glass rounded-3xl p-5 ${i === 2 ? "border-[#00FF88]/50 bg-[#00FF88]/5 md:col-span-2 lg:col-span-1" : ""}`}>
-                <div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#00D4FF]/15 text-[#00D4FF]"><o.icon size={22}/></span><span className="font-display text-xs text-white/30">0{i+1}</span></div>
-                <h3 className="mt-4 font-display text-base font-bold leading-snug">{o.title}</h3><p className="mt-2 text-[15px] leading-relaxed text-[#B9CBD9]">{o.desc}</p>
-                <ul className="mt-4 space-y-1.5">{o.points.map(p => <li key={p} className="flex items-center gap-2 text-sm text-[#D7E6F0]"><CheckCircle2 size={15} className="shrink-0 text-[#00FF88]"/> {p}</li>)}</ul>
-              </article>)}
-              <div className="rounded-3xl bg-gradient-to-br from-[#00D4FF] to-[#00FF88] p-5 text-[#050A19] md:col-span-2 lg:col-span-1"><p className="font-display text-lg font-black leading-tight">¿Listo para ordenar tu empresa?</p><p className="mt-2 text-[15px] font-medium">Agenda una demo y mira Odoo funcionando con tu operación.</p><a href={WA_DEMO} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#050A19] px-5 py-3 text-sm font-bold text-white">Solicitar Demo Odoo <ArrowRight size={16}/></a></div>
-            </div>
+            <ul className="space-y-3">
+              {ODOO_PUNTOS.map((p) => (
+                <li key={p} className="flex gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                  <span className="mt-0.5 shrink-0 rounded-full bg-[rgba(37,217,141,0.18)] p-1.5 text-[var(--green)]">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="leading-relaxed">{p}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
-
-        {/* PRODUCTOS */}
-        <section id="productos" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <p className="text-xs font-black tracking-[0.3em] text-[#00D4FF]">03 — TIENDA</p>
-          <h2 className="mt-2 font-display text-[clamp(1.7rem,5vw,2.8rem)] font-black leading-tight">Productos más buscados <span className="text-gradient">en Quito</span></h2>
-          <p className="mt-3 max-w-2xl text-[#9FB3C8]">Encuentra equipos, repuestos y accesorios originales en nuestra tienda. Toca un producto para verlo en TodoTec.</p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            {products.map(p => <a key={p} href="https://todotec.nuxtel.net" target="_blank" rel="noopener" className="group rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold transition hover:border-[#00D4FF] hover:bg-[#00D4FF]/10 hover:text-[#00D4FF]">{p} <span className="ml-1 text-[#00FF88]">↗</span></a>)}
-          </div>
-          <div className="mt-7 flex flex-col gap-3 rounded-3xl border border-[#00D4FF]/25 bg-[#00D4FF]/5 p-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-display font-bold">¿No encuentras lo que buscas?</p><p className="text-sm text-[#9FB3C8]">Pregunta por disponibilidad, precios y entrega en Quito.</p></div><a href="https://todotec.nuxtel.net" target="_blank" rel="noopener" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-[#050A19]">Ir a TodoTec <ArrowRight size={16}/></a></div>
         </section>
 
         {/* SEO */}
-        <section className="border-y border-white/10 bg-[#071026]">
-          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.2fr_.8fr]">
-            <div><h2 className="font-display text-[clamp(1.6rem,5vw,2.5rem)] font-black leading-tight">¿Buscas en Google soporte TI, cámaras de seguridad o computadoras en Quito?</h2>
-            <p className="mt-4 leading-relaxed text-[#C6D6E4]">En NUXTEL somos expertos en <strong className="text-white">soporte técnico de computadoras en Quito</strong>, <strong className="text-white">instalación de cámaras de seguridad en Quito</strong>, <strong className="text-white">venta de computadoras y repuestos en Quito</strong>, <strong className="text-white">sistema Odoo para facturación electrónica SRI en Ecuador</strong> y <strong className="text-white">contabilidad Odoo en Quito</strong>. Acompañamos a hogares y empresas con soluciones claras, equipos originales y un servicio que se entiende sin tecnicismos.</p>
-            <p className="mt-3 leading-relaxed text-[#9FB3C8]">Si necesitas video vigilancia, mantenimiento preventivo, redes, computadoras o una plataforma administrativa que cumpla con el SRI, estás en el lugar correcto.</p></div>
-            <div className="glass rounded-3xl p-5"><h3 className="font-display text-lg font-bold">Por qué elegir NUXTEL</h3><ul className="mt-4 space-y-3">{["Atención rápida y cercana en Quito","Soluciones integrales: soporte, seguridad, equipos y Odoo","Equipos y repuestos originales","Facturación electrónica 100% legal en Ecuador","Acompañamiento antes, durante y después del servicio"].map(x => <li key={x} className="flex gap-2 text-[15px] leading-snug"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#00FF88]"/> {x}</li>)}</ul></div>
+        <section id="seo" className="circuit-bg border-t border-[var(--line)]">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+            <ul className="order-2 space-y-3 lg:order-1">
+              {SEO_PUNTOS.map((p) => (
+                <li key={p} className="flex gap-3 rounded-2xl border border-[var(--line)] bg-[rgba(11,33,56,0.85)] p-5">
+                  <span className="mt-0.5 shrink-0 rounded-full bg-[rgba(31,200,232,0.18)] p-1.5 text-[var(--cyan)]">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="leading-relaxed">{p}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="order-1 lg:order-2">
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-[var(--cyan)]">SEO</p>
+              <h2 className="display mt-3 text-[clamp(1.55rem,4.4vw,2.55rem)] leading-[1.25]">
+                Que los clientes que buscan tus productos{" "}
+                <span className="grad-text">te encuentren</span>
+              </h2>
+              <p className="mt-4 leading-relaxed text-[var(--muted)]">
+                Posicionamiento en los principales buscadores para tus productos y
+                servicios en Ecuador: esta misma página ya lleva el título y la
+                descripción de NUXTEL integrando tecnología, pensados para buscadores.
+              </p>
+              <a href={WHATSAPP} target="_blank" rel="noopener"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--blue)] px-6 py-3.5 font-bold text-white transition hover:brightness-110">
+                <TrendingUp className="h-5 w-5" /> Quiero posicionar mi negocio
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* CONTACTO */}
-        <section id="contacto" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.05fr]">
+        {/* CONTACTO + QR */}
+        <section id="contacto" className="relative overflow-x-clip border-t border-[var(--line)] bg-[var(--bg-2)]">
+          <DottedLines className="opacity-40" />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_auto] lg:py-24">
             <div>
-              <p className="text-xs font-black tracking-[0.3em] text-[#00FF88]">04 — CONTACTO</p><h2 className="mt-2 font-display text-[clamp(1.7rem,5vw,2.7rem)] font-black leading-tight">Hablemos de tu <span className="text-gradient">próximo proyecto</span></h2>
-              <div className="mt-6 space-y-3 text-[15px]">{[
-                [Globe, "todotec.nuxtel.net | nuxtel.net"],
-                [Mail, "soporte@nuxtel.net"],
-                [Phone, "WhatsApp +593 995602624"],
-                [MapPin, "Quito - Ecuador, Laureles Oe1-184 y Pasaje Dulcamara"],
-                [Clock, "Lunes a Viernes • 09:00 - 18:00"],
-              ].map(([Icon, txt]: any) => <p key={txt} className="flex items-start gap-3"><Icon size={18} className="mt-0.5 shrink-0 text-[#00D4FF]"/> <span className="[overflow-wrap:anywhere]">{txt}</span></p>)}
-              </div>
-              <div className="mt-8 text-center">
-                <a href={WA} target="_blank" rel="noopener" aria-label="Escanea para WhatsApp — abrir WhatsApp de NUXTEL" className="mx-auto block w-full max-w-[300px] rounded-[24px] bg-white p-4 shadow-[0_0_32px_rgba(0,212,255,.35)] transition hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-[#00FF88]/60">
-                  <img src={qrUrl} alt="Código QR oficial para abrir WhatsApp de NUXTEL" className="block h-auto w-full rounded-lg" />
-                </a>
-                <p className="mt-4 font-display text-base font-black tracking-wide text-[#00FF88] [text-shadow:0_0_18px_rgba(0,255,136,.65)]">Escanea para WhatsApp</p>
-                <p className="mt-1 text-base font-bold text-white">+593 995602624</p>
-              </div>
+              <h2 className="display text-[clamp(1.55rem,4.4vw,2.55rem)] leading-[1.25]">
+                Hablemos de tu <span className="grad-text">próximo proyecto</span>
+              </h2>
+              <p className="mt-4 max-w-xl leading-relaxed text-[var(--muted)]">
+                Escanea el código QR con la cámara de tu teléfono y se abre nuestro
+                WhatsApp directo, o contáctanos por cualquiera de estos canales.
+              </p>
+              <ul className="mt-8 space-y-3.5 font-semibold">
+                <li>
+                  <a href={WHATSAPP} target="_blank" rel="noopener" className="inline-flex flex-wrap items-center gap-2.5 hover:text-[var(--green)]">
+                    <MessageCircle className="h-5 w-5 text-[var(--green)]" /> WhatsApp +593 995602624
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:soporte@nuxtel.net" className="inline-flex flex-wrap items-center gap-2.5 hover:text-[var(--cyan)]">
+                    <Mail className="h-5 w-5 text-[var(--cyan)]" /> soporte@nuxtel.net
+                  </a>
+                </li>
+                <li>
+                  <a href="https://nuxtel.net" target="_blank" rel="noopener" className="inline-flex flex-wrap items-center gap-2.5 hover:text-[var(--cyan)]">
+                    <Globe className="h-5 w-5 text-[var(--cyan)]" /> nuxtel.net
+                  </a>
+                </li>
+                <li>
+                  <a href="https://todotec.nuxtel.net" target="_blank" rel="noopener" className="inline-flex flex-wrap items-center gap-2.5 hover:text-[var(--cyan)]">
+                    <Globe className="h-5 w-5 text-[var(--cyan)]" /> todotec.nuxtel.net
+                  </a>
+                </li>
+                <li className="inline-flex flex-wrap items-center gap-2.5 text-[var(--muted)]">
+                  <MapPin className="h-5 w-5 text-[var(--cyan)]" />
+                  Laureles Oe1-184 y pasaje Dulcamara, Quito, Ecuador
+                </li>
+              </ul>
             </div>
-            <form onSubmit={sendWhatsApp} className="glass rounded-[28px] p-5 sm:p-6">
-              <h3 className="font-display text-lg font-bold">Envíanos un mensaje</h3><p className="mt-1 text-sm text-[#9FB3C8]">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-              <label className="mt-5 block text-sm font-bold" htmlFor="nombre">Nombre *</label><input id="nombre" required value={name} onChange={e=>setName(e.target.value)} placeholder="Tu nombre" className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#050A19]/70 px-4 py-3 outline-none placeholder:text-white/35 focus:border-[#00D4FF]"/>
-              <label className="mt-4 block text-sm font-bold" htmlFor="empresa">Empresa</label><input id="empresa" value={company} onChange={e=>setCompany(e.target.value)} placeholder="Nombre de tu empresa (opcional)" className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#050A19]/70 px-4 py-3 outline-none placeholder:text-white/35 focus:border-[#00D4FF]"/>
-              <label className="mt-4 block text-sm font-bold" htmlFor="mensaje">Mensaje *</label><textarea id="mensaje" required rows={4} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Cuéntanos qué necesitas: soporte, cámaras, computadoras u Odoo..." className="mt-1.5 w-full resize-y rounded-xl border border-white/15 bg-[#050A19]/70 px-4 py-3 outline-none placeholder:text-white/35 focus:border-[#00D4FF]"/>
-              <button type="submit" className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#00FF88] px-5 py-3.5 font-bold text-[#050A19] shadow-[0_0_24px_rgba(0,255,136,.35)] hover:brightness-110"><MessageCircle size={18}/> Enviar por WhatsApp</button>
-              {sent && <p className="mt-3 rounded-xl bg-[#00FF88]/10 px-3 py-2 text-center text-sm font-semibold text-[#00FF88]">WhatsApp abierto con tu mensaje. ¡Gracias por escribirnos!</p>}
-              <p className="mt-3 text-center text-xs text-[#9FB3C8]">Sin spam. Respondemos en horario de oficina.</p>
-            </form>
+
+            <a href={WHATSAPP} target="_blank" rel="noopener"
+              className="group mx-auto block w-[min(78vw,300px)] rounded-[28px] bg-white p-5 shadow-2xl shadow-black/50 transition hover:-translate-y-1"
+              aria-label="Abrir WhatsApp de NUXTEL, +593 995602624">
+              <QrCode value={WHATSAPP} className="block w-full" />
+              <span className="mt-4 flex items-center justify-center gap-2 text-center font-bold text-[#0a2c52]">
+                <MessageCircle className="h-5 w-5 text-[#128c4a]" />
+                +593 995602624
+              </span>
+              <span className="mt-1 block text-center text-xs font-semibold text-[#5b7a94]">
+                Escanea o toca para abrir WhatsApp
+              </span>
+            </a>
           </div>
         </section>
       </main>
+      <Footer />
+    </>
+  );
+}
 
-      <footer className="border-t border-white/10 bg-black/30">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:px-6 md:flex-row md:text-left">
-          <div className="flex items-center gap-3 bg-[#050A19]">
-            <img src={hexagonUrl} alt="NUXTEL — Hexágono" className="block h-10 w-10 shrink-0" style={{ objectFit: "contain", background: "#050A19", borderRadius: 0, display: "block" }} />
-            <div><p className="font-display font-black tracking-widest">NUXTEL 2026</p><p className="text-xs tracking-[0.12em] text-[#00FF88]">Nuxtel integrando tecnología</p></div>
-          </div>
-          <p className="text-sm text-[#9FB3C8]">Soporte TI • Video Seguridad • Vigilancia • Computadoras • Odoo en Quito, Ecuador.</p>
-          <a href={WA} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-[#00FF88]/50 px-4 py-2 text-sm font-bold text-[#00FF88]"><MessageCircle size={16} /> WhatsApp</a>
-        </div>
-      </footer>
+/* ------------------------------------------------------------------ */
 
-      <a href={WA} target="_blank" rel="noopener" aria-label="Abrir WhatsApp de NUXTEL" className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#00FF88] text-[#050A19] shadow-[0_0_30px_rgba(0,255,136,.55)] transition hover:scale-105"><MessageCircle size={28}/><span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-[#050A19] bg-[#00D4FF]"/></a>
+function routeFromHash(): "landing" | "privacy" | "cookies" {
+  if (typeof window === "undefined") return "landing";
+  if (window.location.hash === "#privacy") return "privacy";
+  if (window.location.hash === "#cookie-policy") return "cookies";
+  return "landing";
+}
+
+export default function App() {
+  const [route, setRoute] = useState(routeFromHash);
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = routeFromHash();
+      setRoute(next);
+      if (next !== "landing") window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // SEO: título y descripción de la página
+  useEffect(() => {
+    document.title =
+      route === "privacy"
+        ? "Políticas de privacidad · Nuxtel integrando tecnología"
+        : route === "cookies"
+          ? "Cookie policy · Nuxtel integrando tecnología"
+          : "Nuxtel integrando tecnología";
+    const desc =
+      "Nuxtel integrando tecnología en Quito, Ecuador: soporte TI, videovigilancia, equipos y repuestos, Odoo administrativo, contable y facturación electrónica, y SEO para que tus clientes te encuentren en los principales buscadores.";
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "description";
+      document.head.appendChild(meta);
+    }
+    meta.content = desc;
+    // Favicon: el mismo hexágono adjunto del encabezado y el pie
+    let icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (!icon) {
+      icon = document.createElement("link");
+      icon.rel = "icon";
+      document.head.appendChild(icon);
+    }
+    icon.removeAttribute("type");
+    icon.href = hexagonoUrl;
+  }, [route]);
+
+  return (
+    <div
+      data-safe-area-inset-root
+      className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]"
+      style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}
+    >
+      {route === "privacy" ? (
+        <PolicyPage kind="privacy" />
+      ) : route === "cookies" ? (
+        <PolicyPage kind="cookies" />
+      ) : (
+        <Landing />
+      )}
     </div>
   );
 }
